@@ -2,7 +2,7 @@
 
 All notable changes to `@homebridge-plugins/lutron-leap` will be documented in this file.
 
-## v1.0.0 (Pending Release)
+## v1.0.0 (2026-12-30)
 
 ### Changed
 
