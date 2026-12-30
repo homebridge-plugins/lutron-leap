@@ -17,6 +17,7 @@ The original uses old packages with known security problems. In this copy, `npm 
 - Newer versions of `ip-address` and `uuid`.
 - The new `ip-address` is stricter when it looks for a bridge. It does not use an IPv4 address with extra zeros, such as `010.0.0.1`, or an IPv6 address that only works on one part of the network, such as `febf::1`.
 - A bridge that gets no address from the router gives itself one, such as `169.254.10.20`. The library does not use that one any more. From [#39](https://github.com/thenewwazoo/lutron-leap-js/pull/39) by [Chris Leishman (@cleishm)](https://github.com/cleishm).
+- A bridge is reported again when it gets a new address. The original only does that after a restart. From [#40](https://github.com/thenewwazoo/lutron-leap-js/pull/40), also by Chris Leishman.
 - The code is built with a newer version of TypeScript.
 - The tests of the original are in `test/original`, and run with Vitest and not with Jest. The other tests are new.
 

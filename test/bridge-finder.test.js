@@ -16,49 +16,57 @@ const dnsPacket = createRequire(multicastDns)('dns-packet')
 // Each test has its own bridge, because the package remembers what it has seen
 let addresses
 let serial = 0x0123ABCD
+let network
 
 class FakeNetwork extends EventEmitter {
   query({ questions }, callback) {
     callback()
-    if (questions.some(x => x.name === '_lutron._tcp.local')) {
-      const id = serial.toString(16).padStart(8, '0')
-      const name = `Lutron Status ${id}._lutron._tcp.local`
-      const target = `Lutron-${id}.local`
-      const answer = dnsPacket.encode({
-        type: 'response',
-        answers: [
-          {
-            type: 'PTR',
-            name: '_lutron._tcp.local',
-            ttl: 120,
-            data: name,
-          },
-        ],
-        additionals: [
-          {
-            type: 'SRV',
-            name,
-            ttl: 120,
-            data: { target, port: 22 },
-          },
-          {
-            type: 'TXT',
-            name,
-            ttl: 120,
-            data: ['MACADDR=01:23:45:67:89:ab', 'systype=SmartBridge'],
-          },
-          ...addresses.map(data => ({
-            type: data.includes(':')
-              ? 'AAAA'
-              : 'A',
-            name: target,
-            ttl: 120,
-            data,
-          })),
-        ],
-      })
-      this.emit('response', dnsPacket.decode(answer), {})
+    // Only the first time, so that no later answer makes an old address new again
+    if (!this.answered && questions.some(x => x.name === '_lutron._tcp.local')) {
+      this.answered = true
+      this.announce()
     }
+  }
+
+  announce() {
+    const id = serial.toString(16).padStart(8, '0')
+    const name = `Lutron Status ${id}._lutron._tcp.local`
+    const target = `Lutron-${id}.local`
+    const answer = dnsPacket.encode({
+      type: 'response',
+      answers: [
+        {
+          type: 'PTR',
+          name: '_lutron._tcp.local',
+          ttl: 120,
+          data: name,
+        },
+      ],
+      additionals: [
+        {
+          type: 'SRV',
+          name,
+          ttl: 120,
+          data: { target, port: 22 },
+        },
+        {
+          type: 'TXT',
+          name,
+          ttl: 120,
+          data: ['MACADDR=01:23:45:67:89:ab', 'systype=SmartBridge'],
+        },
+        ...addresses.map(data => ({
+          type: data.includes(':')
+            ? 'AAAA'
+            : 'A',
+          name: target,
+          ttl: 120,
+          flush: true, // this address takes the place of the one before
+          data,
+        })),
+      ],
+    })
+    this.emit('response', dnsPacket.decode(answer), {})
   }
 
   destroy() {}
@@ -68,7 +76,7 @@ require.cache[multicastDns] = {
   id: multicastDns,
   filename: multicastDns,
   loaded: true,
-  exports: () => new FakeNetwork(),
+  exports: () => (network = new FakeNetwork()),
 }
 const { BridgeFinder } = require('@homebridge-plugins/lutron-leap')
 
@@ -107,6 +115,38 @@ describe('finding a bridge', () => {
 
   it('fails when there is no address to use', async () => {
     await expect(find('fe80::1', '169.254.10.20')).rejects.toThrow('could not get a useful address')
+  })
+})
+
+describe('a bridge that was found before', () => {
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+
+  async function change(...hosts) {
+    // A new address only takes the place of one that is older than a second
+    await wait(1100)
+    const events = []
+    finder.on('discovered', x => events.push(x.ipAddr))
+    finder.on('failed', x => events.push(x.message))
+    addresses = hosts
+    network.announce()
+    // The package looks for old addresses every second, and waits half a second before it reports a change
+    await wait(1700)
+    return events
+  }
+
+  it('is reported again when it has a new address', async () => {
+    await find('192.168.1.10')
+    expect(await change('192.168.1.20')).toEqual(['192.168.1.20'])
+  })
+
+  it('is reported when it gets an address from the router at last', async () => {
+    await expect(find('169.254.10.20')).rejects.toThrow('could not get a useful address')
+    expect(await change('192.168.1.10')).toEqual(['192.168.1.10'])
+  })
+
+  it('is not reported again when its address stays the same', async () => {
+    await find('192.168.1.10')
+    expect(await change('192.168.1.10', 'fe80::1')).toEqual([])
   })
 })
 
