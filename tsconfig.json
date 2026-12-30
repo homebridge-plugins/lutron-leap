@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "lib": [
+      "es2015",
+      "es2016",
+      "es2017",
+      "es2018"
+    ],
+    "rootDir": "./src",
+    "module": "commonjs",
+    "types": ["node"],
+    "strict": true,
+    "noImplicitAny": false,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "./dist",
+    "sourceMap": true
+  },
+  "include": [
+    "src/"
+  ],
+  "exclude": [
+    "**/*.test.ts"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "@homebridge-plugins/lutron-leap",
+  "version": "1.0.0",
+  "description": "Library for Lutron bridges, used by the Homebridge Lutron plugin",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Brandon Matthews <thenewwazoo@optimaltour.us>",
+  "contributors": [
+    "Homebridge Team"
+  ],
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/homebridge-plugins/lutron-leap#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/homebridge-plugins/lutron-leap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/homebridge-plugins/lutron-leap/issues"
+  },
+  "keywords": [
+    "lutron",
+    "caseta",
+    "smartbridge",
+    "lutron-leap"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "npm run lint -- --fix",
+    "prepublishOnly": "npm run lint && npm run build",
+    "pretest": "npm run build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "async-retry": "^1.3.3",
+    "debug": "^4.4.3",
+    "ip-address": "^10.7.8",
+    "tinkerhub-mdns": "^0.5.1",
+    "typed-emitter": "^2.1.0",
+    "uuid": "^11.1.1"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^11.0.0",
+    "@types/debug": "^4.1.12",
+    "@types/node": "^22.0.0",
+    "rimraf": "^6.1.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
