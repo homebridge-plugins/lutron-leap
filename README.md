@@ -10,12 +10,13 @@ The original uses old packages with known security problems. In this copy, `npm 
 
 ## What is in it
 
-`lutron-leap` 3.6.2, from commit [`c09a415`](https://github.com/thenewwazoo/lutron-leap-js/commit/c09a4159fa6b4058debd428934e5c191b9599eee). The code in `src` is the same as the original.
+`lutron-leap` 3.6.2, from commit [`c09a415`](https://github.com/thenewwazoo/lutron-leap-js/commit/c09a4159fa6b4058debd428934e5c191b9599eee). The code in `src` is the same as the original, apart from the changes below.
 
 ## What we changed (30 December 2026)
 
 - Newer versions of `ip-address` and `uuid`.
 - The new `ip-address` is stricter when it looks for a bridge. It does not use an IPv4 address with extra zeros, such as `010.0.0.1`, or an IPv6 address that only works on one part of the network, such as `febf::1`.
+- A bridge that gets no address from the router gives itself one, such as `169.254.10.20`. The library does not use that one any more. From [#39](https://github.com/thenewwazoo/lutron-leap-js/pull/39) by [Chris Leishman (@cleishm)](https://github.com/cleishm).
 - The code is built with a newer version of TypeScript.
 - The tests of the original are in `test/original`, and run with Vitest and not with Jest. The other tests are new.
 

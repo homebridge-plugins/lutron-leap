@@ -100,8 +100,13 @@ describe('finding a bridge', () => {
     expect(await find('fe80::1', '192.168.1.10')).toMatchObject({ ipAddr: '192.168.1.10' })
   })
 
+  // A bridge gives itself such an address when it gets none from the router
+  it('uses the address of the router, and not the one the bridge made up', async () => {
+    expect(await find('169.254.10.20', '192.168.1.10')).toMatchObject({ ipAddr: '192.168.1.10' })
+  })
+
   it('fails when there is no address to use', async () => {
-    await expect(find('fe80::1')).rejects.toThrow('could not get a useful address')
+    await expect(find('fe80::1', '169.254.10.20')).rejects.toThrow('could not get a useful address')
   })
 })
 
@@ -117,8 +122,15 @@ describe('choosing an address', () => {
     expect(choose(host)).toBe(host)
   })
 
-  it.each(['fe80::1', 'fe80::1%en0', '::1'])('does not use %s', (host) => {
+  it.each([
+    'fe80::1',
+    'fe80::1%en0',
+    '::1',
+    '169.254.10.20',
+    '127.0.0.1',
+  ])('does not use %s', (host) => {
     expect(choose(host)).toBeUndefined()
+    expect(choose(host, '192.168.1.10')).toBe('192.168.1.10')
   })
 
   // The old ip-address used these
