@@ -2,6 +2,12 @@
 
 All notable changes to `@homebridge-plugins/lutron-leap` will be documented in this file.
 
+## v1.0.1 (Pending Release)
+
+### Changed
+
+- docs: add a logo to the readme
+
 ## v1.0.0 (2026-12-30)
 
 ### Changed

@@ -1,3 +1,7 @@
+<p align="center">
+   <a href="https://github.com/homebridge-plugins/lutron-leap"><img alt="lutron-leap" src="https://raw.githubusercontent.com/homebridge-plugins/lutron-leap/latest/branding/Lutron-Leap.png" width="600px"></a>
+</p>
+
 # @homebridge-plugins/lutron-leap
 
 The library that [Homebridge Lutron](https://github.com/homebridge-plugins/homebridge-lutron) uses to talk to Lutron bridges.
