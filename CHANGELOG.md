@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/lutron-leap` will be documented in t
 ### Changed
 
 - docs: add a logo to the readme
+- chore(github): let Dependabot check for updates once a month, with small updates together
 
 ## v1.0.0 (2026-12-30)
 
