@@ -11,6 +11,7 @@ All notable changes to `@homebridge-plugins/lutron-leap` will be documented in t
 - refactor: make the ids of requests with node.js, without the uuid package
 - chore(deps): update the node.js types to v26
 - fix: check that the bridge is the one that was paired
+- chore: leave the version script of the release out of the lint check
 
 ## v1.0.0 (2026-12-30)
 
