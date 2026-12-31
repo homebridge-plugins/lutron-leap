@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { ConnectionOptions, TLSSocket, connect, createSecureContext } from 'tls';
 import debug from 'debug';
 import * as fs from 'fs';
@@ -16,7 +17,6 @@ import {
 import { ResponseParser } from './ResponseParser';
 
 import TypedEmitter from 'typed-emitter';
-import { v4 as uuidv4 } from 'uuid';
 
 const logDebug = debug('leap:protocol:client');
 
@@ -107,7 +107,7 @@ export class LeapClient extends (EventEmitter as new () => TypedEmitter<LeapClie
         await this.connect();
 
         if (tag === undefined) {
-            tag = uuidv4();
+            tag = randomUUID();
         }
         if (this.inFlightRequests.has(tag)) {
             const ifr = this.inFlightRequests.get(tag)!;
@@ -207,7 +207,7 @@ export class LeapClient extends (EventEmitter as new () => TypedEmitter<LeapClie
         body?: Record<string, unknown>,
         tag?: string,
     ): Promise<ResponseWithTag> {
-        const _tag = tag || uuidv4();
+        const _tag = tag || randomUUID();
 
         if (communiqueType === undefined) {
             communiqueType = 'SubscribeRequest';

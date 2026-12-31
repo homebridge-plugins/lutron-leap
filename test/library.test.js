@@ -34,10 +34,6 @@ describe('the packages it needs', () => {
       'ip-address',
       [10, 7, 4],
     ],
-    [
-      'uuid',
-      [11, 1, 1],
-    ],
   ])('has a safe version of %s', (name, safe) => {
     const lowest = dependencies[name].replace('^', '').split('.').map(Number)
     const difference = lowest.map((x, i) => x - safe[i]).find(x => x !== 0) ?? 0
