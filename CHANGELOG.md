@@ -12,6 +12,7 @@ All notable changes to `@homebridge-plugins/lutron-leap` will be documented in t
 - chore(deps): update the node.js types to v26
 - fix: check that the bridge is the one that was paired
 - chore: leave the version script of the release out of the lint check
+- ci: check that the changelog lists each commit, and use the lint rules of the plugins
 
 ## v1.0.0 (2026-12-30)
 
