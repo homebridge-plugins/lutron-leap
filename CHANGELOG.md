@@ -15,6 +15,7 @@ All notable changes to `@homebridge-plugins/lutron-leap` will be documented in t
 - ci: check that the changelog lists each commit, and use the lint rules of the plugins
 - chore(deps): update typescript to v6, with the same built files as before
 - chore: use the same scripts as the plugins
+- chore(deps): dependency updates
 
 ## v1.0.0 (2026-12-30)
 
