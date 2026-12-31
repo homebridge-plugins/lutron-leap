@@ -10,6 +10,7 @@ All notable changes to `@homebridge-plugins/lutron-leap` will be documented in t
 - chore(github): let Dependabot check for updates once a month, with small updates together
 - refactor: make the ids of requests with node.js, without the uuid package
 - chore(deps): update the node.js types to v26
+- fix: check that the bridge is the one that was paired
 
 ## v1.0.0 (2026-12-30)
 

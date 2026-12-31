@@ -135,6 +135,12 @@ describe('a paired bridge', () => {
     expect(devices).toEqual(DEVICES)
   })
 
+  it('is not used when it is another bridge than the one that was paired', async () => {
+    const other = new LeapClient('127.0.0.1', server.address().port, tls.rootCertificates[0], key, cert)
+    await expect(other.request('ReadRequest', '/device')).rejects.toThrow(/certificate/)
+    expect(received).toEqual([])
+  })
+
   it('is not reached without a certificate', async () => {
     const stranger = tls.connect({
       port: server.address().port,

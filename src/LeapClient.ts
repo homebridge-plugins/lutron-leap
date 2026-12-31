@@ -74,7 +74,10 @@ export class LeapClient extends (EventEmitter as new () => TypedEmitter<LeapClie
         this.tlsOptions = {
             secureContext: context,
             secureProtocol: 'TLSv1_2_method',
-            rejectUnauthorized: false,
+            // the bridge has to show a certificate that belongs to the one from pairing. The name in it is not checked, as
+            // a bridge is reached by its ip address
+            rejectUnauthorized: true,
+            checkServerIdentity: () => undefined,
         };
 
         this.responseParser = new ResponseParser();
